@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-brand-cyan: #00f2fe;
+  --color-brand-blue: #4facfe;
+  --color-brand-neon: #00e5ff;
+  --color-brand-royal: #1d4ed8;
+  --color-brand-dark: #030712;
+}
+
+@layer utilities {
+  /* Premium Glassmorphism styling */
+  .glass-card {
+    background: rgba(3, 7, 18, 0.6);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+    border-radius: 24px;
+  }
+  
+  .glass-card-hover {
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  .glass-card-hover:hover {
+    background: rgba(3, 7, 18, 0.75);
+    border-color: rgba(0, 229, 255, 0.4);
+    box-shadow: 0 0 35px rgba(0, 229, 255, 0.2), inset 0 0 15px rgba(0, 229, 255, 0.05);
+    transform: translateY(-6px);
+  }
+
+  .neon-text-glow {
+    text-shadow: 0 0 10px rgba(0, 242, 254, 0.5), 0 0 20px rgba(0, 242, 254, 0.2);
+  }
+
+  .neon-text-glow-blue {
+    text-shadow: 0 0 12px rgba(79, 172, 254, 0.6), 0 0 25px rgba(79, 172, 254, 0.3);
+  }
+
+  .neon-border-glow {
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
+  }
+
+  /* Custom styled scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #030712;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 229, 255, 0.2);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 229, 255, 0.5);
+  }
+}
+
+/* Base style smoothing and dark mode defaults */
+body {
+  background-color: #030712;
+  color: #f3f4f6;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom background animation for the glowing blobs */
+@keyframes pulseGlow {
+  0%, 100% {
+    transform: scale(1) translate(0px, 0px);
+    opacity: 0.3;
+  }
+  33% {
+    transform: scale(1.15) translate(30px, -50px);
+    opacity: 0.45;
+  }
+  66% {
+    transform: scale(0.9) translate(-40px, 20px);
+    opacity: 0.25;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 12s infinite ease-in-out;
+}
+
+.animate-pulse-glow-delayed {
+  animation: pulseGlow 16s infinite ease-in-out;
+  animation-delay: 4s;
+}

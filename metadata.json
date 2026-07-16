@@ -1,0 +1,6 @@
+{
+  "name": "STUDIO BRIGHT FOCUS",
+  "description": "A luxury, futuristic studio profile website featuring high-end photography, cinematography, and album design with an immersive blue-and-black glassmorphism interface.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
